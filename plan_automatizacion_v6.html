@@ -1,0 +1,249 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .container { padding: 1rem 0; }
+  .phase { margin-bottom: 2rem; }
+  .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: var(--border-radius-md); }
+  .phase-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+  .tasks { display: flex; flex-direction: column; gap: 8px; }
+  .task { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 10px 14px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer; transition: border-color 0.15s; }
+  .task:hover { border-color: var(--color-border-secondary); }
+  .task-info { min-width: 0; }
+  .task-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .task-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .auto-badge { font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); font-weight: 500; white-space: nowrap; }
+  .auto-100 { background: var(--color-background-success); color: var(--color-text-success); }
+  .auto-alto { background: var(--color-background-info); color: var(--color-text-info); }
+  .auto-parcial { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .p1 .phase-badge { background: var(--color-background-success); color: var(--color-text-success); }
+  .p2 .phase-badge { background: var(--color-background-info); color: var(--color-text-info); }
+  .p3 .phase-badge { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .p4 .phase-badge { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 2rem; }
+  .stat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .stat-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .note { font-size: 12px; color: var(--color-text-secondary); padding: 8px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); border-left: 2px solid var(--color-border-info); margin-top: 8px; }
+</style>
+
+<div class="container">
+  <div class="summary">
+    <div class="stat"><div class="stat-num">24</div><div class="stat-label">tareas totales</div></div>
+    <div class="stat"><div class="stat-num">~85%</div><div class="stat-label">automatizable</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">fases</div></div>
+  </div>
+
+  <div class="phase p1">
+    <div class="phase-header">
+      <span class="phase-badge">Fase 1</span>
+      <span class="phase-title">Arrancar ya — máximo impacto inmediato</span>
+    </div>
+    <div class="tasks">
+      <div class="task" onclick="sendPrompt('Arranquemos con el informe semanal de Ballestas')">
+        <div class="task-info">
+          <div class="task-name">Informe semanal — Ballestas</div>
+          <div class="task-desc">Noticias de mercados financieros por región</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con el informe semanal de Winvest')">
+        <div class="task-info">
+          <div class="task-name">Informe semanal — Winvest</div>
+          <div class="task-desc">Noticias de mercado desglosadas</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con el informe semanal de Rovasico')">
+        <div class="task-info">
+          <div class="task-name">Informe semanal — Rovasico</div>
+          <div class="task-desc">Resumen semanal con enfoque propio</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con el informe semanal de UCAP')">
+        <div class="task-info">
+          <div class="task-name">Informe semanal — UCAP</div>
+          <div class="task-desc">Resumen semanal con gráficos propios</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con el informe semanal de Invertis')">
+        <div class="task-info">
+          <div class="task-name">Informe semanal — Invertis</div>
+          <div class="task-desc">Resumen semanal combinado con perspectivas</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con el informe semanal de Heritage')">
+        <div class="task-info">
+          <div class="task-name">Informe semanal — Heritage</div>
+          <div class="task-desc">Resumen semanal global con información local uruguaya</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con el Factsheet Delivery')">
+        <div class="task-info">
+          <div class="task-name">Factsheet Delivery</div>
+          <div class="task-desc">Búsqueda y envío automático del último informe de cualquier fondo</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con la Solicitud de Listado con Condiciones')">
+        <div class="task-info">
+          <div class="task-name">Solicitud de listado con condiciones</div>
+          <div class="task-desc">Formulario del cliente → búsqueda automática → listado de bonos a medida</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con el Equity Snapshot')">
+        <div class="task-info">
+          <div class="task-name">Equity Snapshot</div>
+          <div class="task-desc">Ingreso de ticker → reporte de métricas clave y perspectivas de la empresa</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Arranquemos con el Earnings Season')">
+        <div class="task-info">
+          <div class="task-name">Earnings Season</div>
+          <div class="task-desc">Monitor interactivo de resultados corporativos del mercado americano</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+    </div>
+    <div class="note">Los 6 informes de clientes comparten el mismo motor — construís Ballestas primero y los demás son configuraciones.</div>
+  </div>
+
+  <div class="phase p2">
+    <div class="phase-header">
+      <span class="phase-badge">Fase 2</span>
+      <span class="phase-title">Alta automatización — información pública + formato estructurado</span>
+    </div>
+    <div class="tasks">
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Análisis de Acción específica')">
+        <div class="task-info">
+          <div class="task-name">Análisis de acción específica</div>
+          <div class="task-desc">Ingreso de ticker → análisis completo de la empresa, valoración y perspectivas</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Análisis de Fondos Mutuos')">
+        <div class="task-info">
+          <div class="task-name">Análisis de fondos mutuos</div>
+          <div class="task-desc">Descripción, métricas y perspectivas del fondo</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Análisis de ETF o Sector')">
+        <div class="task-info">
+          <div class="task-name">Análisis de ETF / sector</div>
+          <div class="task-desc">Análisis de exposición sectorial, métricas y perspectivas</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Reporte Mensual')">
+        <div class="task-info">
+          <div class="task-name">Reporte mensual de mercados</div>
+          <div class="task-desc">Resumen con tablas, gráficos y análisis de los principales mercados</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Informe Económico Regional')">
+        <div class="task-info">
+          <div class="task-name">Informe económico regional</div>
+          <div class="task-desc">Análisis macro por país con indicadores monetarios y proyecciones</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar la Renta Fija Semanal')">
+        <div class="task-info">
+          <div class="task-name">Renta fija semanal</div>
+          <div class="task-desc">Resumen de spreads, tasas y movimientos en mercados de deuda</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Equity Targets')">
+        <div class="task-info">
+          <div class="task-name">Equity Targets</div>
+          <div class="task-desc">Herramienta interactiva con expectativas de rendimiento por índice y empresa</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Análisis Político')">
+        <div class="task-info">
+          <div class="task-name">Análisis político</div>
+          <div class="task-desc">Seguimiento de eventos políticos con impacto en mercados financieros</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Análisis de Producto Estructurado')">
+        <div class="task-info">
+          <div class="task-name">Análisis de producto estructurado</div>
+          <div class="task-desc">Análisis completo de notas estructuradas — probabilidades, barreras y riesgos</div>
+        </div>
+        <span class="auto-badge auto-100">100%</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el How Can I Swap')">
+        <div class="task-info">
+          <div class="task-name">How can I swap?</div>
+          <div class="task-desc">Ingreso de bono → propuesta automática de alternativas con mayor valor</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Portafolio a Medida')">
+        <div class="task-info">
+          <div class="task-name">Portafolio a medida</div>
+          <div class="task-desc">Formulario del cliente → propuesta de portafolio según perfil y objetivos</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase p3">
+    <div class="phase-header">
+      <span class="phase-badge">Fase 3</span>
+      <span class="phase-title">Integración profunda con plataformas de datos</span>
+    </div>
+    <div class="tasks">
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar la Bond Selection List')">
+        <div class="task-info">
+          <div class="task-name">Bond Selection List</div>
+          <div class="task-desc">Seguimiento diario de créditos seleccionados, actualización de análisis y presentación</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar Mejores en su Clase')">
+        <div class="task-info">
+          <div class="task-name">Mejores en su clase</div>
+          <div class="task-desc">Selección y análisis de los mejores fondos por categoría sobre un universo de más de 1.000</div>
+        </div>
+        <span class="auto-badge auto-parcial">Parcial</span>
+      </div>
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar la Estrategia de Inversión mensual')">
+        <div class="task-info">
+          <div class="task-name">Estrategia de inversión mensual</div>
+          <div class="task-desc">Reporte por estrategia y comunicación personalizada a cada cliente</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase p4">
+    <div class="phase-header">
+      <span class="phase-badge">Fase 4</span>
+      <span class="phase-title">La joya — análisis de portafolio de clientes</span>
+    </div>
+    <div class="tasks">
+      <div class="task" onclick="sendPrompt('Contame más sobre cómo automatizar el Análisis de Portafolio de clientes')">
+        <div class="task-info">
+          <div class="task-name">Análisis de portafolio</div>
+          <div class="task-desc">Análisis completo del portafolio del cliente con propuesta de mejoras y cambios</div>
+        </div>
+        <span class="auto-badge auto-alto">Alto</span>
+      </div>
+    </div>
+    <div class="note">La tarea más compleja pero de mayor valor. Al llegar acá ya tenés 23 tareas automatizadas.</div>
+  </div>
+</div>
